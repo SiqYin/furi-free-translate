@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Furi Free Translate</string>
+
+    <!-- Main screen -->
+    <string name="favorites">Favorites</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="auto_detect">Detect language</string>
+    <string name="choose_input_language">Translate from</string>
+    <string name="choose_output_language">Translate to</string>
+    <string name="swap_languages">Swap languages</string>
+    <string name="input_hint">Enter text</string>
+    <string name="translate_now">Translate</string>
+    <string name="voice_input">Voice input</string>
+    <string name="camera_translate">Camera translation</string>
+    <string name="toast_coming_soon">Coming soon — stay tuned</string>
+    <string name="badge_formal">Formal · %1$s</string>
+    <string name="badge_live">Live · %1$s</string>
+    <string name="translating">Translating…</string>
+    <string name="detected_language">Detected: %1$s</string>
+    <string name="press_enter_hint">Press Enter for a formal translation with the large model</string>
+    <string name="copy">Copy</string>
+    <string name="favorite">Favorite</string>
+    <string name="unfavorite">Remove from favorites</string>
+    <string name="toast_copied">Copied</string>
+    <string name="retry">Retry</string>
+    <string name="error_timeout">Request timed out. Please try again.</string>
+    <string name="error_network">Network error. Check your connection and try again.</string>
+    <string name="error_http">Request failed: %1$s</string>
+    <string name="error_empty">The engine returned an empty translation.</string>
+    <string name="error_config">The translation engine is not configured correctly.</string>
+    <string name="error_unknown">Translation failed: %1$s</string>
+
+    <!-- Favorites & history -->
+    <string name="favorites_empty_title">No favorites yet</string>
+    <string name="favorites_empty_subtitle">Press Enter to run a formal translation, then tap the bookmark button under the result to save it here.</string>
+    <string name="history_empty_title">No history yet</string>
+    <string name="history_empty_subtitle">Formal translations triggered by Enter are recorded here automatically.</string>
+    <string name="clear_all">Clear all</string>
+    <string name="clear_history_title">Clear all history?</string>
+    <string name="clear_history_message">This removes every saved history entry. Favorites are kept.</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <!-- Settings -->
+    <string name="section_appearance">Appearance</string>
+    <string name="section_translation">Translation</string>
+    <string name="section_about">About</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="ui_language">App language</string>
+    <string name="follow_system">Follow system</string>
+    <string name="translation_engine">Translation engine</string>
+    <string name="custom_model_short">Custom model</string>
+    <string name="version">Version</string>
+    <string name="version_subtitle">Furi Free Translate for Android</string>
+    <string name="check_update">Check for updates</string>
+    <string name="check_update_subtitle">Look for a newer GitHub Release</string>
+    <string name="github_repo">GitHub repository</string>
+    <string name="settings_footer">Version %1$s · Free &amp; open source</string>
+
+    <!-- Engine -->
+    <string name="engine_intro">Index Translate is enabled by default and free to use. You can also connect any OpenAI-compatible (/chat/completions) translation model.</string>
+    <string name="engine_index_title">Index Translate</string>
+    <string name="engine_index_subtitle">Open-source translation LLM by bilibili · free public API</string>
+    <string name="engine_custom_title">Custom model</string>
+    <string name="engine_custom_subtitle">OpenAI-compatible endpoint · your own API key and model</string>
+    <string name="engine_base_url">API base URL</string>
+    <string name="engine_base_url_hint">Must start with http:// or https:// and usually ends with /v1</string>
+    <string name="engine_formal_model">Formal translation model</string>
+    <string name="engine_formal_model_hint">Used after pressing Enter</string>
+    <string name="engine_light_model">Live translation model</string>
+    <string name="engine_light_model_hint">Used while typing for instant results</string>
+    <string name="engine_index_note">No API key is needed. Index Translate is a free, open-source translation model family — thanks to the Index Team at bilibili.</string>
+    <string name="engine_api_key">API key</string>
+    <string name="engine_api_key_placeholder">Optional for most local endpoints</string>
+    <string name="engine_toggle_key">Show or hide API key</string>
+    <string name="engine_light_model_optional">Live translation model (optional)</string>
+    <string name="engine_light_model_optional_hint">Leave empty to reuse the formal model</string>
+    <string name="engine_custom_note">Settings are stored only on this device. The release is signed with a permanent key, so future versions install right over this one and keep your data.</string>
+    <string name="save">Save</string>
+    <string name="toast_engine_invalid">Enter a valid http(s) URL and a model name</string>
+    <string name="search_language">Search languages</string>
+
+    <!-- Update -->
+    <string name="update_title">Update available · %1$s</string>
+    <string name="update_message">You are on v%1$s. A new version %2$s is available on GitHub Releases.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Not now</string>
+
+    <!-- Toasts -->
+    <string name="toast_favorited">Added to favorites</string>
+    <string name="toast_unfavorited">Removed from favorites</string>
+    <string name="toast_saved">Saved</string>
+    <string name="toast_up_to_date">You\'re on the latest version</string>
+    <string name="toast_update_failed">Could not check for updates</string>
+</resources>

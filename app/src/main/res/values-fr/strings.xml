@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Furi Free Translate</string>
+
+    <!-- Écran principal -->
+    <string name="favorites">Favoris</string>
+    <string name="history">Historique</string>
+    <string name="settings">Paramètres</string>
+    <string name="back">Retour</string>
+    <string name="auto_detect">Détecter la langue</string>
+    <string name="choose_input_language">Traduire depuis</string>
+    <string name="choose_output_language">Traduire vers</string>
+    <string name="swap_languages">Inverser les langues</string>
+    <string name="input_hint">Saisissez du texte</string>
+    <string name="translate_now">Traduire</string>
+    <string name="voice_input">Saisie vocale</string>
+    <string name="camera_translate">Traduction par caméra</string>
+    <string name="toast_coming_soon">Bientôt disponible — restez à l\'écoute</string>
+    <string name="badge_formal">Formelle · %1$s</string>
+    <string name="badge_live">Instantanée · %1$s</string>
+    <string name="translating">Traduction…</string>
+    <string name="detected_language">Détecté : %1$s</string>
+    <string name="press_enter_hint">Appuyez sur Entrée pour une traduction formelle avec le grand modèle</string>
+    <string name="copy">Copier</string>
+    <string name="favorite">Ajouter aux favoris</string>
+    <string name="unfavorite">Retirer des favoris</string>
+    <string name="toast_copied">Copié</string>
+    <string name="retry">Réessayer</string>
+    <string name="error_timeout">Délai d\'attente dépassé. Veuillez réessayer.</string>
+    <string name="error_network">Erreur réseau. Vérifiez votre connexion et réessayez.</string>
+    <string name="error_http">Échec de la requête : %1$s</string>
+    <string name="error_empty">Le moteur a renvoyé une traduction vide.</string>
+    <string name="error_config">Le moteur de traduction est mal configuré.</string>
+    <string name="error_unknown">Échec de la traduction : %1$s</string>
+
+    <!-- Favoris et historique -->
+    <string name="favorites_empty_title">Aucun favori pour l\'instant</string>
+    <string name="favorites_empty_subtitle">Appuyez sur Entrée pour lancer une traduction formelle, puis touchez le bouton marque-page sous le résultat pour l\'enregistrer ici.</string>
+    <string name="history_empty_title">Aucun historique pour l\'instant</string>
+    <string name="history_empty_subtitle">Les traductions formelles lancées avec Entrée sont enregistrées ici automatiquement.</string>
+    <string name="clear_all">Tout effacer</string>
+    <string name="clear_history_title">Effacer tout l\'historique ?</string>
+    <string name="clear_history_message">Toutes les entrées d\'historique seront supprimées. Les favoris sont conservés.</string>
+    <string name="cancel">Annuler</string>
+    <string name="delete">Supprimer</string>
+
+    <!-- Paramètres -->
+    <string name="section_appearance">Apparence</string>
+    <string name="section_translation">Traduction</string>
+    <string name="section_about">À propos</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="ui_language">Langue de l\'application</string>
+    <string name="follow_system">Suivre le système</string>
+    <string name="translation_engine">Moteur de traduction</string>
+    <string name="custom_model_short">Modèle personnalisé</string>
+    <string name="version">Version</string>
+    <string name="version_subtitle">Furi Free Translate pour Android</string>
+    <string name="check_update">Rechercher des mises à jour</string>
+    <string name="check_update_subtitle">Vérifier une nouvelle version sur GitHub Releases</string>
+    <string name="github_repo">Dépôt GitHub</string>
+    <string name="settings_footer">Version %1$s · Libre et open source</string>
+
+    <!-- Moteur -->
+    <string name="engine_intro">Index Translate est activé par défaut et gratuit. Vous pouvez aussi connecter n\'importe quel modèle de traduction compatible OpenAI (/chat/completions).</string>
+    <string name="engine_index_title">Index Translate</string>
+    <string name="engine_index_subtitle">LLM de traduction open source de bilibili · API publique gratuite</string>
+    <string name="engine_custom_title">Modèle personnalisé</string>
+    <string name="engine_custom_subtitle">Point de terminaison compatible OpenAI · votre clé API et votre modèle</string>
+    <string name="engine_base_url">URL de base de l\'API</string>
+    <string name="engine_base_url_hint">Doit commencer par http:// ou https:// et se termine généralement par /v1</string>
+    <string name="engine_formal_model">Modèle de traduction formelle</string>
+    <string name="engine_formal_model_hint">Utilisé après avoir appuyé sur Entrée</string>
+    <string name="engine_light_model">Modèle de traduction instantanée</string>
+    <string name="engine_light_model_hint">Utilisé pendant la saisie pour des résultats immédiats</string>
+    <string name="engine_index_note">Aucune clé API n\'est nécessaire. Index Translate est une famille de modèles de traduction libre et open source — merci à l\'équipe Index de bilibili.</string>
+    <string name="engine_api_key">Clé API</string>
+    <string name="engine_api_key_placeholder">Facultative pour la plupart des points de terminaison locaux</string>
+    <string name="engine_toggle_key">Afficher ou masquer la clé API</string>
+    <string name="engine_light_model_optional">Modèle de traduction instantanée (facultatif)</string>
+    <string name="engine_light_model_optional_hint">Laisser vide pour réutiliser le modèle formel</string>
+    <string name="engine_custom_note">Les réglages restent sur cet appareil. La version est signée avec une clé permanente : les futures versions s\'installent par-dessus sans perdre vos données.</string>
+    <string name="save">Enregistrer</string>
+    <string name="toast_engine_invalid">Saisissez une URL http(s) valide et un nom de modèle</string>
+    <string name="search_language">Rechercher une langue</string>
+
+    <!-- Mise à jour -->
+    <string name="update_title">Mise à jour disponible · %1$s</string>
+    <string name="update_message">Vous utilisez la v%1$s. La version %2$s est disponible sur GitHub Releases.</string>
+    <string name="update_now">Mettre à jour</string>
+    <string name="update_later">Plus tard</string>
+
+    <!-- Messages -->
+    <string name="toast_favorited">Ajouté aux favoris</string>
+    <string name="toast_unfavorited">Retiré des favoris</string>
+    <string name="toast_saved">Enregistré</string>
+    <string name="toast_up_to_date">Vous avez déjà la dernière version</string>
+    <string name="toast_update_failed">Impossible de vérifier les mises à jour</string>
+</resources>

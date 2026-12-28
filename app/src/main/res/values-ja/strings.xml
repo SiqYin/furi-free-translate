@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">フリー無料翻訳</string>
+
+    <!-- メイン画面 -->
+    <string name="favorites">お気に入り</string>
+    <string name="history">履歴</string>
+    <string name="settings">設定</string>
+    <string name="back">戻る</string>
+    <string name="auto_detect">言語を自動検出</string>
+    <string name="choose_input_language">翻訳元</string>
+    <string name="choose_output_language">翻訳先</string>
+    <string name="swap_languages">言語を入れ替える</string>
+    <string name="input_hint">テキストを入力</string>
+    <string name="translate_now">今すぐ翻訳</string>
+    <string name="voice_input">音声入力</string>
+    <string name="camera_translate">カメラ翻訳</string>
+    <string name="toast_coming_soon">現在準備中です。お楽しみに</string>
+    <string name="badge_formal">正式 · %1$s</string>
+    <string name="badge_live">リアルタイム · %1$s</string>
+    <string name="translating">翻訳中…</string>
+    <string name="detected_language">検出: %1$s</string>
+    <string name="press_enter_hint">Enter キーで大規模モデルによる正式翻訳</string>
+    <string name="copy">コピー</string>
+    <string name="favorite">お気に入りに追加</string>
+    <string name="unfavorite">お気に入りから削除</string>
+    <string name="toast_copied">コピーしました</string>
+    <string name="retry">再試行</string>
+    <string name="error_timeout">リクエストがタイムアウトしました。もう一度お試しください</string>
+    <string name="error_network">ネットワークエラーです。接続を確認して再試行してください</string>
+    <string name="error_http">リクエストに失敗しました：%1$s</string>
+    <string name="error_empty">エンジンから空の翻訳結果が返されました</string>
+    <string name="error_config">翻訳エンジンの設定が正しくありません</string>
+    <string name="error_unknown">翻訳に失敗しました：%1$s</string>
+
+    <!-- お気に入りと履歴 -->
+    <string name="favorites_empty_title">お気に入りはまだありません</string>
+    <string name="favorites_empty_subtitle">Enter で正式翻訳したあと、結果の下にあるブックマークボタンを押すとここに保存されます。</string>
+    <string name="history_empty_title">履歴はまだありません</string>
+    <string name="history_empty_subtitle">Enter で実行した正式翻訳は自動的にここに記録されます。</string>
+    <string name="clear_all">すべて削除</string>
+    <string name="clear_history_title">履歴をすべて削除しますか？</string>
+    <string name="clear_history_message">保存された履歴をすべて削除します。お気に入りは残ります。</string>
+    <string name="cancel">キャンセル</string>
+    <string name="delete">削除</string>
+
+    <!-- 設定 -->
+    <string name="section_appearance">外観</string>
+    <string name="section_translation">翻訳</string>
+    <string name="section_about">アプリについて</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="ui_language">表示言語</string>
+    <string name="follow_system">システムに従う</string>
+    <string name="translation_engine">翻訳エンジン</string>
+    <string name="custom_model_short">カスタムモデル</string>
+    <string name="version">バージョン</string>
+    <string name="version_subtitle">フリー無料翻訳 Android 版</string>
+    <string name="check_update">アップデートを確認</string>
+    <string name="check_update_subtitle">GitHub Release に新しいバージョンがあるか確認</string>
+    <string name="github_repo">GitHub リポジトリ</string>
+    <string name="settings_footer">バージョン %1$s · 無料・オープンソース</string>
+
+    <!-- 翻訳エンジン -->
+    <string name="engine_intro">無料の Index Translate が既定で有効です。OpenAI 互換（/chat/completions）の翻訳モデルなら何でも接続できます。</string>
+    <string name="engine_index_title">Index Translate</string>
+    <string name="engine_index_subtitle">bilibili のオープンソース翻訳 LLM · 無料公開 API</string>
+    <string name="engine_custom_title">カスタムモデル</string>
+    <string name="engine_custom_subtitle">OpenAI 互換エンドポイント · 独自の API キーとモデル</string>
+    <string name="engine_base_url">API ベース URL</string>
+    <string name="engine_base_url_hint">http:// または https:// で始まり、通常は /v1 で終わります</string>
+    <string name="engine_formal_model">正式翻訳モデル</string>
+    <string name="engine_formal_model_hint">Enter キーを押したあとに使用</string>
+    <string name="engine_light_model">リアルタイム翻訳モデル</string>
+    <string name="engine_light_model_hint">入力中の即時翻訳に使用</string>
+    <string name="engine_index_note">API キーは不要です。Index Translate は無料・オープンソースの翻訳モデルファミリーです — bilibili Index チームに感謝します。</string>
+    <string name="engine_api_key">API キー</string>
+    <string name="engine_api_key_placeholder">多くのローカルエンドポイントでは空欄可</string>
+    <string name="engine_toggle_key">API キーの表示を切り替え</string>
+    <string name="engine_light_model_optional">リアルタイム翻訳モデル（任意）</string>
+    <string name="engine_light_model_optional_hint">空欄なら正式モデルと同じ</string>
+    <string name="engine_custom_note">設定はこの端末にのみ保存されます。恒久的な署名キーでリリースしているため、今後のバージョンは上書きインストールでき、データも保持されます。</string>
+    <string name="save">保存</string>
+    <string name="toast_engine_invalid">有効な http(s) URL とモデル名を入力してください</string>
+    <string name="search_language">言語を検索</string>
+
+    <!-- アップデート -->
+    <string name="update_title">新しいバージョン %1$s が利用可能</string>
+    <string name="update_message">現在 v%1$s です。GitHub Release に新しいバージョン %2$s があります。</string>
+    <string name="update_now">今すぐ更新</string>
+    <string name="update_later">あとで</string>
+
+    <!-- トースト -->
+    <string name="toast_favorited">お気に入りに追加しました</string>
+    <string name="toast_unfavorited">お気に入りから削除しました</string>
+    <string name="toast_saved">保存しました</string>
+    <string name="toast_up_to_date">最新バージョンです</string>
+    <string name="toast_update_failed">アップデートの確認に失敗しました</string>
+</resources>
