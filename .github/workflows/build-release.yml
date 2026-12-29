@@ -167,7 +167,11 @@ jobs:
           fi
           mkdir -p dist
 
-          tar -C desktop/build/compose/binaries/main/app -czf "dist/furi-free-translate-${VERSION}-linux-x64.tar.gz" furi-free-translate
+          APP_DIR=$(find desktop/build/compose/binaries/main/app -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          if [ -z "$APP_DIR" ]; then echo "Linux app dir not found"; ls -la desktop/build/compose/binaries/main/app || true; exit 1; fi
+          APP_NAME=$(basename "$APP_DIR")
+          echo "Found Linux app dir: $APP_DIR"
+          tar -C desktop/build/compose/binaries/main/app -czf "dist/furi-free-translate-${VERSION}-linux-x64.tar.gz" "$APP_NAME"
           sha256sum "dist/furi-free-translate-${VERSION}-linux-x64.tar.gz" > "dist/furi-free-translate-${VERSION}-linux-x64.tar.gz.sha256"
 
           DEB_FILE=$(ls desktop/build/compose/binaries/main/deb/*.deb | head -n 1)
