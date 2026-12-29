@@ -1,12 +1,26 @@
 package com.siqyin.furitranslate
 
 import android.app.Application
-import com.siqyin.furitranslate.data.prefs.UserPreferencesRepository
+import com.siqyin.furitranslate.data.prefs.AndroidPreferencesRepository
+import com.siqyin.furitranslate.data.prefs.PreferencesRepository
 import com.siqyin.furitranslate.data.translate.TranslationEngine
 import com.siqyin.furitranslate.data.update.AppUpdateChecker
 
 class FuriApplication : Application() {
-    val preferencesRepository: UserPreferencesRepository by lazy { UserPreferencesRepository(this) }
-    val translationEngine: TranslationEngine by lazy { TranslationEngine() }
-    val updateChecker: AppUpdateChecker by lazy { AppUpdateChecker() }
+
+    lateinit var preferencesRepository: PreferencesRepository
+        private set
+
+    lateinit var translationEngine: TranslationEngine
+        private set
+
+    lateinit var updateChecker: AppUpdateChecker
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        preferencesRepository = AndroidPreferencesRepository(this)
+        translationEngine = TranslationEngine(appVersion = BuildConfig.VERSION_NAME)
+        updateChecker = AppUpdateChecker()
+    }
 }

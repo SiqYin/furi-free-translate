@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "furi-free-translate"
-include(":app")
+include(":shared", ":app", ":desktop")

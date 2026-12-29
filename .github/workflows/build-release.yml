@@ -1,0 +1,221 @@
+name: Multi-Platform CI & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android (APK)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        run: |
+          if [ -z "${ANDROID_HOME:-}" ]; then
+            echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          fi
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "platform-tools" > /dev/null
+
+      - name: Run unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :shared:desktopTest :app:testDebugUnitTest --no-daemon
+
+      - name: Decode permanent release keystore
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/furi-release.jks"
+
+      - name: Build signed release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/furi-release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:assembleRelease --no-daemon
+          APK=app/build/outputs/apk/release/app-release.apk
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          "$SDK_DIR/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+          mkdir -p dist
+          VERSION="${GITHUB_REF_NAME#v}"
+          cp "$APK" "dist/furi-free-translate-${VERSION}.apk"
+          sha256sum "dist/furi-free-translate-${VERSION}.apk" > "dist/furi-free-translate-${VERSION}.apk.sha256"
+          cat "dist/furi-free-translate-${VERSION}.apk.sha256"
+
+      - name: Upload release APK artifact
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-android
+          path: dist/*
+
+      - name: Build debug APK (non-tag builds)
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Upload debug APK artifact
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: furi-free-translate-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+  windows:
+    name: Windows (x64 ZIP & MSI)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Run desktop tests
+        shell: pwsh
+        run: ./gradlew.bat :desktop:test --no-daemon
+
+      - name: Build Windows distributable and MSI
+        shell: pwsh
+        run: ./gradlew.bat :desktop:createDistributable :desktop:packageMsi --no-daemon
+
+      - name: Package Windows artifacts & SHA-256
+        shell: pwsh
+        run: |
+          $version = if ("${{ github.ref }}".StartsWith("refs/tags/v")) { "${{ github.ref_name }}".TrimStart('v') } else { "dev" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+
+          $zipPath = "dist/furi-free-translate-$version-windows-x64.zip"
+          Compress-Archive -Path "desktop/build/compose/binaries/main/app/FuriFreeTranslate/*" -DestinationPath $zipPath -Force
+          $zipHash = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLower()
+          "$zipHash  $(Split-Path $zipPath -Leaf)" | Set-Content -Encoding ascii "$zipPath.sha256"
+
+          $msi = Get-ChildItem "desktop/build/compose/binaries/main/msi/*.msi" | Select-Object -First 1
+          if ($null -eq $msi) { throw "MSI package not found" }
+          $msiPath = "dist/furi-free-translate-$version-windows-x64.msi"
+          Copy-Item $msi.FullName $msiPath -Force
+          $msiHash = (Get-FileHash $msiPath -Algorithm SHA256).Hash.ToLower()
+          "$msiHash  $(Split-Path $msiPath -Leaf)" | Set-Content -Encoding ascii "$msiPath.sha256"
+
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: dist/*
+
+  linux:
+    name: Linux (x64 tar.gz & DEB)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install DEB packaging tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fakeroot binutils dpkg-dev
+
+      - name: Run desktop tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :desktop:test --no-daemon
+
+      - name: Build Linux distributable and DEB
+        run: ./gradlew :desktop:createDistributable :desktop:packageDeb --no-daemon
+
+      - name: Package Linux artifacts & SHA-256
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="dev"
+          fi
+          mkdir -p dist
+
+          tar -C desktop/build/compose/binaries/main/app -czf "dist/furi-free-translate-${VERSION}-linux-x64.tar.gz" furi-free-translate
+          sha256sum "dist/furi-free-translate-${VERSION}-linux-x64.tar.gz" > "dist/furi-free-translate-${VERSION}-linux-x64.tar.gz.sha256"
+
+          DEB_FILE=$(ls desktop/build/compose/binaries/main/deb/*.deb | head -n 1)
+          if [ -z "$DEB_FILE" ]; then echo "DEB package not found"; exit 1; fi
+          cp "$DEB_FILE" "dist/furi-free-translate-${VERSION}-linux-x64.deb"
+          sha256sum "dist/furi-free-translate-${VERSION}-linux-x64.deb" > "dist/furi-free-translate-${VERSION}-linux-x64.deb.sha256"
+
+          ls -lh dist/
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: dist/*
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, windows, linux]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh dist/
+
+      - name: Resolve release notes
+        id: notes
+        run: |
+          FILE=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$FILE" ]; then
+            echo "path=$FILE" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }} · 弗利免费翻译 Furi Free Translate
+          body_path: ${{ steps.notes.outputs.path }}
+          generate_release_notes: ${{ steps.notes.outputs.path == '' }}
+          files: dist/*
